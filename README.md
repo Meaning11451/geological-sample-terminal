@@ -44,6 +44,13 @@
 - `net_client.c`：TCP 连接、发送/接收与断线重连
 - `keti2.h` / `net_client.h`：共享状态与接口声明
 - `path01.txt`：历史轨迹示例数据
+- `drivers/`：各模块内核驱动源码
+  - `led/` 状态LED驱动（fs6818_led）
+  - `pwm/` PWM蜂鸣器驱动（fs6818_pwm）
+  - `infrared/` 红外/光电驱动（xx18_infrared）
+  - `zlg72128/` 数码管键盘驱动（key-zlg72128）
+  - `dc_motor/` 直流电机风扇驱动
+  - `light_electric/` 光电开关驱动
 
 终端 ID：`000000000013`；平台地址：`120.27.12.200:15343`。
 
@@ -54,7 +61,7 @@
 make CROSS_COMPILE=arm-linux-gnueabihf-
 
 # 运行前准备：
-# 1. 加载各模块驱动，确认 /dev 下设备节点存在
+# 1. 编译并加载各模块驱动（drivers/ 下各目录 make 后 insmod 对应 .ko），确认 /dev 下设备节点存在
 # 2. 使用 quectel-CM 完成 EC20 4G 拨号联网
 ./keti2
 ```
